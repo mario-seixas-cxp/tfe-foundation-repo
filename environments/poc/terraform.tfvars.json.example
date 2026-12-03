@@ -1,0 +1,104 @@
+{
+  "tfe_hostname": "tfe.local",
+  "organization_name": "poc-foundation",
+  "admin_email": "admin@example.com",
+  "client_name": "poc",
+  "environment": "lab",
+  "terraform_version": "1.11.0",
+  "teams": {
+    "platform": {
+      "name": "platform-admins",
+      "usernames": [],
+      "manage_projects": true,
+      "manage_workspaces": true
+    },
+    "dev": {
+      "name": "developers",
+      "usernames": []
+    },
+    "audit": {
+      "name": "auditors",
+      "usernames": []
+    }
+  },
+  "projects": {
+    "app": "poc-app"
+  },
+  "workspaces": {
+    "dev": {
+      "project": "app",
+      "name": "app-dev"
+    },
+    "prod": {
+      "project": "app",
+      "name": "app-prod"
+    }
+  },
+  "project_access": {
+    "platform": {
+      "team": "platform",
+      "project": "app",
+      "access": "admin"
+    },
+    "audit": {
+      "team": "audit",
+      "project": "app",
+      "access": "read"
+    }
+  },
+  "workspace_access": {
+    "dev": {
+      "team": "dev",
+      "workspace": "dev",
+      "access": "write"
+    },
+    "prod": {
+      "team": "dev",
+      "workspace": "prod",
+      "access": "plan"
+    }
+  },
+  "variable_sets": {
+    "common": {
+      "name": "common",
+      "global": true
+    },
+    "app": {
+      "name": "app",
+      "projects": [
+        "app"
+      ]
+    }
+  },
+  "variables": {
+    "env": {
+      "set": "common",
+      "key": "FOUNDATION_ENV",
+      "value": "poc"
+    }
+  },
+  "policies": {
+    "destroy": {
+      "name": "deny-delete",
+      "file": "../../policies/sentinel/deny-delete.sentinel",
+      "enforce_mode": "hard-mandatory"
+    }
+  },
+  "policy_sets": {
+    "baseline": {
+      "name": "baseline",
+      "policies": [
+        "destroy"
+      ],
+      "projects": [
+        "app"
+      ]
+    }
+  },
+  "registry_modules": {
+    "example": {
+      "name": "example",
+      "provider": "null"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+import "tfplan/v2" as tfplan
+main = rule {
+  all tfplan.resource_changes as _, rc {
+    rc.mode is not "managed" or rc.change.actions not contains "delete"
+  }
+}

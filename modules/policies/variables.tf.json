@@ -1,0 +1,19 @@
+{
+  "variable": {
+    "organization": {
+      "type": "string"
+    },
+    "policies": {
+      "type": "map(object({ name = string, file = string, kind = optional(string, \"sentinel\"), enforce_mode = string, query = optional(string) }))"
+    },
+    "sets": {
+      "type": "map(object({ name = string, kind = optional(string, \"sentinel\"), policies = set(string), projects = optional(set(string), []), workspaces = optional(set(string), []), global = optional(bool, false) }))"
+    },
+    "project_ids": {
+      "type": "map(string)"
+    },
+    "workspace_ids": {
+      "type": "map(string)"
+    }
+  }
+}

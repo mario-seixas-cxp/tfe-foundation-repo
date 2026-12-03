@@ -1,0 +1,26 @@
+{
+  "variable": {
+    "organization": {
+      "type": "string"
+    },
+    "sets": {
+      "type": "map(object({ name = string, global = optional(bool, false), projects = optional(set(string), []), workspaces = optional(set(string), []) }))"
+    },
+    "variables": {
+      "type": "map(object({ set = string, key = string, value = string, category = optional(string, \"env\") }))"
+    },
+    "secret_definitions": {
+      "type": "map(object({ set = string, key = string, category = optional(string, \"env\") }))"
+    },
+    "secret_values": {
+      "type": "map(string)",
+      "sensitive": true
+    },
+    "project_ids": {
+      "type": "map(string)"
+    },
+    "workspace_ids": {
+      "type": "map(string)"
+    }
+  }
+}

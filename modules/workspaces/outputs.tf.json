@@ -1,0 +1,7 @@
+{
+  "output": {
+    "ids": {
+      "value": "${{for k,w in tfe_workspace.this : k => w.id}}"
+    }
+  }
+}

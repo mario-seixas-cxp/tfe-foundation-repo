@@ -1,0 +1,7 @@
+{
+  "output": {
+    "ids": {
+      "value": "${{for k,p in tfe_project.this : k => p.id}}"
+    }
+  }
+}

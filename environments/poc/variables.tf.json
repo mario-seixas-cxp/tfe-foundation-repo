@@ -1,0 +1,68 @@
+{
+  "variable": {
+    "tfe_hostname": {
+      "type": "string"
+    },
+    "organization_name": {
+      "type": "string"
+    },
+    "admin_email": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "terraform_version": {
+      "type": "string"
+    },
+    "teams": {
+      "type": "map(object({ name = string, usernames = set(string), manage_projects = optional(bool, false), manage_workspaces = optional(bool, false), manage_policies = optional(bool, false), manage_vcs_settings = optional(bool, false), manage_modules = optional(bool, false) }))"
+    },
+    "projects": {
+      "type": "map(string)"
+    },
+    "workspaces": {
+      "type": "map(object({ project = string, name = string, auto_apply = optional(bool, false) }))"
+    },
+    "project_access": {
+      "type": "map(object({ team = string, project = string, access = string }))",
+      "default": {}
+    },
+    "workspace_access": {
+      "type": "map(object({ team = string, workspace = string, access = optional(string), permissions = optional(object({ runs = string, variables = string, state_versions = string, sentinel_mocks = string, workspace_locking = bool, run_tasks = bool, policy_overrides = bool })) }))",
+      "default": {}
+    },
+    "variable_sets": {
+      "type": "map(object({ name = string, global = optional(bool, false), projects = optional(set(string), []), workspaces = optional(set(string), []) }))",
+      "default": {}
+    },
+    "variables": {
+      "type": "map(object({ set = string, key = string, value = string, category = optional(string, \"env\") }))",
+      "default": {}
+    },
+    "secret_definitions": {
+      "type": "map(object({ set = string, key = string, category = optional(string, \"env\") }))",
+      "default": {}
+    },
+    "secret_values": {
+      "type": "map(string)",
+      "sensitive": true,
+      "default": {}
+    },
+    "policies": {
+      "type": "map(object({ name = string, file = string, kind = optional(string, \"sentinel\"), enforce_mode = string, query = optional(string) }))",
+      "default": {}
+    },
+    "policy_sets": {
+      "type": "map(object({ name = string, kind = optional(string, \"sentinel\"), policies = set(string), projects = optional(set(string), []), workspaces = optional(set(string), []), global = optional(bool, false) }))",
+      "default": {}
+    },
+    "registry_modules": {
+      "type": "map(object({ name = string, provider = string }))",
+      "default": {}
+    }
+  }
+}

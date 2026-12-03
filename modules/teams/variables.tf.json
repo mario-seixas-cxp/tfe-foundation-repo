@@ -1,0 +1,10 @@
+{
+  "variable": {
+    "organization": {
+      "type": "string"
+    },
+    "teams": {
+      "type": "map(object({ name = string, usernames = set(string), manage_projects = optional(bool, false), manage_workspaces = optional(bool, false), manage_policies = optional(bool, false), manage_vcs_settings = optional(bool, false), manage_modules = optional(bool, false) }))"
+    }
+  }
+}

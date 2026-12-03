@@ -1,0 +1,19 @@
+{
+  "variable": {
+    "team_ids": {
+      "type": "map(string)"
+    },
+    "project_ids": {
+      "type": "map(string)"
+    },
+    "workspace_ids": {
+      "type": "map(string)"
+    },
+    "project_access": {
+      "type": "map(object({ team = string, project = string, access = string }))"
+    },
+    "workspace_access": {
+      "type": "map(object({ team = string, workspace = string, access = optional(string), permissions = optional(object({ runs = string, variables = string, state_versions = string, sentinel_mocks = string, workspace_locking = bool, run_tasks = bool, policy_overrides = bool })) }))"
+    }
+  }
+}

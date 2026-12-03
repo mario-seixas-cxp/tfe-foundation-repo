@@ -1,0 +1,10 @@
+{
+  "variable": {
+    "organization": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "map(object({ name = string, provider = string }))"
+    }
+  }
+}

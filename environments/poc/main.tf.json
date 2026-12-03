@@ -1,0 +1,75 @@
+{
+  "module": {
+    "organization": {
+      "source": "../../modules/organization",
+      "name": "${var.organization_name}",
+      "email": "${var.admin_email}"
+    },
+    "teams": {
+      "source": "../../modules/teams",
+      "organization": "${module.organization.name}",
+      "teams": "${var.teams}"
+    },
+    "projects": {
+      "source": "../../modules/projects",
+      "organization": "${module.organization.name}",
+      "projects": "${var.projects}"
+    },
+    "workspaces": {
+      "source": "../../modules/workspaces",
+      "organization": "${module.organization.name}",
+      "workspaces": "${var.workspaces}",
+      "project_ids": "${module.projects.ids}",
+      "prefix": "${local.prefix}",
+      "terraform_version": "${var.terraform_version}"
+    },
+    "rbac": {
+      "source": "../../modules/rbac",
+      "team_ids": "${module.teams.ids}",
+      "project_ids": "${module.projects.ids}",
+      "workspace_ids": "${module.workspaces.ids}",
+      "project_access": "${var.project_access}",
+      "workspace_access": "${var.workspace_access}"
+    },
+    "variable_sets": {
+      "source": "../../modules/variable-sets",
+      "organization": "${module.organization.name}",
+      "sets": "${var.variable_sets}",
+      "variables": "${var.variables}",
+      "secret_definitions": "${var.secret_definitions}",
+      "secret_values": "${var.secret_values}",
+      "project_ids": "${module.projects.ids}",
+      "workspace_ids": "${module.workspaces.ids}"
+    },
+    "policies": {
+      "source": "../../modules/policies",
+      "organization": "${module.organization.name}",
+      "policies": "${var.policies}",
+      "sets": "${var.policy_sets}",
+      "project_ids": "${module.projects.ids}",
+      "workspace_ids": "${module.workspaces.ids}"
+    },
+    "registry": {
+      "source": "../../modules/registry",
+      "organization": "${module.organization.name}",
+      "modules": "${var.registry_modules}"
+    }
+  },
+  "locals": {
+    "prefix": "${lower(\"${var.client_name}-${var.environment}\")}"
+  },
+  "output": {
+    "organization": {
+      "value": "${module.organization.name}"
+    },
+    "projects": {
+      "value": "${module.projects.ids}"
+    },
+    "workspaces": {
+      "value": "${module.workspaces.ids}"
+    },
+    "teams": {
+      "value": "${module.teams.ids}"
+    }
+  }
+}

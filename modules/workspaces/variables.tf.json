@@ -1,0 +1,19 @@
+{
+  "variable": {
+    "organization": {
+      "type": "string"
+    },
+    "workspaces": {
+      "type": "map(object({ project = string, name = string, auto_apply = optional(bool, false) }))"
+    },
+    "project_ids": {
+      "type": "map(string)"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "terraform_version": {
+      "type": "string"
+    }
+  }
+}
